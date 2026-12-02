@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["3MQ6GBARG5.co.familyverse.app"],
+        "components": [
+          { "/": "/invite", "comment": "Family tree invitations: /invite?token=…" }
+        ]
+      }
+    ]
+  }
+}

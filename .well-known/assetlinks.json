@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "co.familyverse.app",
+      "sha256_cert_fingerprints": [
+        "AF:D7:02:BF:8B:B0:F9:99:86:6A:84:4B:59:2F:82:D2:C2:69:FE:5C:E0:49:73:32:42:67:C5:94:A5:99:00:0D"
+      ]
+    }
+  }
+]
