@@ -21,7 +21,7 @@ header.site { position: sticky; top: 0; z-index: 10; background: rgba(245, 248, 
 header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
-.brand img { width: 44px; height: auto; }
+.brand img { width: 40px; height: auto; }
 .brand .f { color: var(--green); } .brand .v { color: var(--blue); font-style: italic; }
 header nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; margin-left: 20px; }
 header nav a:hover, header nav a[aria-current] { color: var(--blue); }
