@@ -161,7 +161,8 @@
     .mini .nd text { text-anchor: middle; font-size: 13px; font-weight: 500; fill: #004C6C; }
     .mini .nd text.nm { font-size: 11px; font-weight: 400; fill: #181C20; }
     .mini .nd text.b { font-weight: 700; fill: #216487; }
-    .mini .nd.rip circle { fill: #95ADBF; stroke: #B8BBBE; }
+    .mini .nd.rip circle { stroke: #B8BBBE; }
+    .mini .nd.rip use { filter: brightness(0.75); }
     .mini .nd.rip text.nm { fill: #8C8E90; }
     .mini .nd.me circle { stroke: #216487; stroke-width: 3; }
     .mini .jt circle { fill: #216487; stroke: none; }
@@ -227,6 +228,17 @@
   </style>
 </head>
 <body>
+  <!-- Person outlines for the tree pictures (no real photos). -->
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true" focusable="false"><defs>
+    <clipPath id="avc"><circle cx="24" cy="24" r="22.8"/></clipPath>
+    <linearGradient id="avbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3CC88A"/><stop offset="1" stop-color="#2F9BE0"/></linearGradient>
+    <symbol id="av-grandma" viewBox="0 0 48 48"><g clip-path="url(#avc)"><circle cx="24" cy="24" r="24" fill="url(#avbg)"/><g transform="translate(24 25) scale(1.6) translate(-24 -20)"><circle cx="24" cy="10.6" r="3.8" fill="#DDE8F0"/><circle cx="24" cy="20" r="8.5" fill="#FFFFFF"/><circle cx="20.94" cy="21.02" r="0.765" fill="#1E3A52"/><circle cx="27.06" cy="21.02" r="0.765" fill="#1E3A52"/><path d="M21.45 23.57 Q24 25.61 26.55 23.57" fill="none" stroke="#1E3A52" stroke-width="0.595" stroke-linecap="round"/><path d="M15.6 19.5 Q16 11.2 24 11.2 Q32 11.2 32.4 19.5 Q29 15.5 23 16.2 Q19 16.6 15.6 19.5Z" fill="#DDE8F0"/><g fill="none" stroke="#1E3A52" stroke-width="0.7"><circle cx="20.9" cy="21" r="2.1"/><circle cx="27.1" cy="21" r="2.1"/><path d="M23 21h2"/></g></g></g></symbol>
+    <symbol id="av-grandpa" viewBox="0 0 48 48"><g clip-path="url(#avc)"><circle cx="24" cy="24" r="24" fill="url(#avbg)"/><g transform="translate(24 25) scale(1.6) translate(-24 -20)"><circle cx="24" cy="20" r="8.5" fill="#FFFFFF"/><circle cx="20.94" cy="21.02" r="0.765" fill="#1E3A52"/><circle cx="27.06" cy="21.02" r="0.765" fill="#1E3A52"/><path d="M21.45 23.57 Q24 25.61 26.55 23.57" fill="none" stroke="#1E3A52" stroke-width="0.595" stroke-linecap="round"/><ellipse cx="15.9" cy="19.5" rx="1.9" ry="3.4" fill="#DDE8F0"/><ellipse cx="32.1" cy="19.5" rx="1.9" ry="3.4" fill="#DDE8F0"/><path d="M20.5 25.6 Q24 23.8 27.5 25.6 Q24 27 20.5 25.6Z" fill="#DDE8F0"/><g fill="none" stroke="#1E3A52" stroke-width="0.7"><circle cx="20.9" cy="21" r="2.1"/><circle cx="27.1" cy="21" r="2.1"/><path d="M23 21h2"/></g></g></g></symbol>
+    <symbol id="av-woman" viewBox="0 0 48 48"><g clip-path="url(#avc)"><circle cx="24" cy="24" r="24" fill="url(#avbg)"/><g transform="translate(24 25) scale(1.6) translate(-24 -20)"><path d="M14.5 30 Q13 11 24 10.5 Q35 11 33.5 30 Q29 27.5 24 27.5 Q19 27.5 14.5 30Z" fill="#1E3A52"/><circle cx="24" cy="20" r="8.5" fill="#FFFFFF"/><circle cx="20.94" cy="21.02" r="0.765" fill="#1E3A52"/><circle cx="27.06" cy="21.02" r="0.765" fill="#1E3A52"/><path d="M21.45 23.57 Q24 25.61 26.55 23.57" fill="none" stroke="#1E3A52" stroke-width="0.595" stroke-linecap="round"/><path d="M15.6 19.5 Q16 11.2 24 11.2 Q32 11.2 32.4 19.5 Q29 15.5 23 16.2 Q19 16.6 15.6 19.5Z" fill="#1E3A52"/></g></g></symbol>
+    <symbol id="av-man" viewBox="0 0 48 48"><g clip-path="url(#avc)"><circle cx="24" cy="24" r="24" fill="url(#avbg)"/><g transform="translate(24 25) scale(1.6) translate(-24 -20)"><circle cx="24" cy="20" r="8.5" fill="#FFFFFF"/><circle cx="20.94" cy="21.02" r="0.765" fill="#1E3A52"/><circle cx="27.06" cy="21.02" r="0.765" fill="#1E3A52"/><path d="M21.45 23.57 Q24 25.61 26.55 23.57" fill="none" stroke="#1E3A52" stroke-width="0.595" stroke-linecap="round"/><path d="M15.6 19 Q15.2 10.6 24 10.6 Q32.8 10.6 32.4 19 Q31 15 26 14.8 Q19 14.6 15.6 19Z" fill="#1E3A52"/></g></g></symbol>
+    <symbol id="av-girl" viewBox="0 0 48 48"><g clip-path="url(#avc)"><circle cx="24" cy="24" r="24" fill="url(#avbg)"/><g transform="translate(24 25.5) scale(1.6) translate(-24 -25)"><circle cx="16.2" cy="27" r="3.2" fill="#1E3A52"/><circle cx="31.8" cy="27" r="3.2" fill="#1E3A52"/><circle cx="24" cy="25" r="7.5" fill="#FFFFFF"/><circle cx="21.3" cy="25.9" r="0.675" fill="#1E3A52"/><circle cx="26.7" cy="25.9" r="0.675" fill="#1E3A52"/><path d="M21.75 28.15 Q24 29.95 26.25 28.15" fill="none" stroke="#1E3A52" stroke-width="0.55" stroke-linecap="round"/><path d="M16.6 24.5 Q17 17 24 17 Q31 17 31.4 24.5 Q28 21 23 21.6 Q19.5 22 16.6 24.5Z" fill="#1E3A52"/></g></g></symbol>
+    <symbol id="av-boy" viewBox="0 0 48 48"><g clip-path="url(#avc)"><circle cx="24" cy="24" r="24" fill="url(#avbg)"/><g transform="translate(24 25.5) scale(1.6) translate(-24 -25)"><circle cx="24" cy="25" r="7.5" fill="#FFFFFF"/><circle cx="21.3" cy="25.9" r="0.675" fill="#1E3A52"/><circle cx="26.7" cy="25.9" r="0.675" fill="#1E3A52"/><path d="M21.75 28.15 Q24 29.95 26.25 28.15" fill="none" stroke="#1E3A52" stroke-width="0.55" stroke-linecap="round"/><path d="M16.6 24 Q16.3 17 24 17 Q31.7 17 31.4 24 Q30 20.4 25.5 20.4 Q19.5 20.2 16.6 24Z" fill="#1E3A52"/><path d="M22 17.6 L24.5 15.2 L25.6 17.8Z" fill="#1E3A52"/></g></g></symbol>
+  </defs></svg>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site">
@@ -281,31 +293,31 @@
                 <path d="M192 152 V204 H88 V232"/><path d="M192 204 H208 V232"/>
               </g>
               <circle cx="88" cy="44" r="24" fill="#C7E7FF" stroke="#71787E" stroke-width="1.2"/>
-                <text x="88" y="49" text-anchor="middle" font-size="15" font-weight="500" fill="#004C6C">LM</text>
+                <use href="#av-grandma" x="64" y="20" width="48" height="48"/>
                 <text x="88" y="84" text-anchor="middle" font-size="10.5" font-weight="400" fill="#181C20">Linda</text>
                 <text x="88" y="96" text-anchor="middle" font-size="9" fill="#71787E">Mother</text>
                 <circle cx="208" cy="44" r="24" fill="#C7E7FF" stroke="#B8BBBE" stroke-width="1.2"/>
-                <text x="208" y="49" text-anchor="middle" font-size="15" font-weight="500" fill="#004C6C">RM</text>
+                <use href="#av-grandpa" x="184" y="20" width="48" height="48"/>
                 <circle cx="208" cy="44" r="24" fill="#000" fill-opacity="0.25"/>
                 <rect x="216" y="59" width="22" height="12" rx="3" fill="#DFE3E7" stroke="#71787E" stroke-width="0.8"/><text x="227" y="68" text-anchor="middle" font-size="7" font-weight="600" fill="#41484D">RIP</text>
                 <text x="208" y="84" text-anchor="middle" font-size="10.5" font-weight="400" fill="#8C8E90">Robert</text>
                 <text x="208" y="96" text-anchor="middle" font-size="9" fill="#71787E">Father</text>
                 <circle cx="148" cy="152" r="28" fill="none" stroke="#216487" stroke-opacity="0.25" stroke-width="6"/>
                 <circle cx="148" cy="152" r="24" fill="#C7E7FF" stroke="#216487" stroke-width="2.4"/>
-                <text x="148" y="157" text-anchor="middle" font-size="15" font-weight="500" fill="#004C6C">MM</text>
+                <use href="#av-man" x="124" y="128" width="48" height="48"/>
                 <text x="148" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#216487">Mike</text>
                 <rect x="161" y="164" width="20" height="16" rx="8" fill="#216487" stroke="#F6FAFE" stroke-width="1.5"/><text x="171" y="175.5" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">6</text>
                 <circle cx="236" cy="152" r="24" fill="#C7E7FF" stroke="#71787E" stroke-width="1.2"/>
-                <text x="236" y="157" text-anchor="middle" font-size="15" font-weight="500" fill="#004C6C">SM</text>
+                <use href="#av-woman" x="212" y="128" width="48" height="48"/>
                 <text x="236" y="192" text-anchor="middle" font-size="10.5" font-weight="400" fill="#181C20">Sarah</text>
                 <text x="236" y="204" text-anchor="middle" font-size="9" fill="#71787E">Wife</text>
                 <circle cx="267" cy="146" r="9.5" fill="#216487"/><path transform="translate(261 140) scale(0.5)" d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z" fill="#fff"/>
                 <circle cx="88" cy="256" r="24" fill="#C7E7FF" stroke="#71787E" stroke-width="1.2"/>
-                <text x="88" y="261" text-anchor="middle" font-size="15" font-weight="500" fill="#004C6C">EM</text>
+                <use href="#av-girl" x="64" y="232" width="48" height="48"/>
                 <text x="88" y="296" text-anchor="middle" font-size="10.5" font-weight="400" fill="#181C20">Emma</text>
                 <text x="88" y="308" text-anchor="middle" font-size="9" fill="#71787E">Daughter</text>
                 <circle cx="208" cy="256" r="24" fill="#C7E7FF" stroke="#71787E" stroke-width="1.2"/>
-                <text x="208" y="261" text-anchor="middle" font-size="15" font-weight="500" fill="#004C6C">NM</text>
+                <use href="#av-boy" x="184" y="232" width="48" height="48"/>
                 <text x="208" y="296" text-anchor="middle" font-size="10.5" font-weight="400" fill="#181C20">Noah</text>
                 <text x="208" y="308" text-anchor="middle" font-size="9" fill="#71787E">Son</text>
             </svg>
@@ -332,11 +344,11 @@
           <figure class="mini">
             <svg viewBox="0 0 260 232" aria-hidden="true">
               <g class="ln"><path d="M108 34 H152"/><path d="M130 34 V76"/><path d="M70 76 H190"/><path d="M70 76 V94"/><path d="M190 76 V94"/><path d="M70 150 V172"/></g>
-              <g class="nd"><circle cx="90" cy="34" r="18"/><text x="90" y="39">LM</text><text class="nm" x="90" y="64">Linda</text></g>
-              <g class="nd rip"><circle cx="170" cy="34" r="18"/><text x="170" y="39">RM</text><text class="nm" x="170" y="64">Robert</text></g>
-              <g class="nd"><circle cx="70" cy="112" r="18"/><text x="70" y="117">KJ</text><text class="nm" x="70" y="142">Karen</text></g>
-              <g class="nd"><circle cx="190" cy="112" r="18"/><text x="190" y="117">MM</text><text class="nm" x="190" y="142">Mike</text><g class="jt"><circle cx="215" cy="107" r="8.5"/><path transform="translate(209.5 101.5) scale(0.4583)" d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z"/></g></g>
-              <g class="nd me"><circle cx="70" cy="190" r="20"/><text x="70" y="195">AJ</text><text class="nm b" x="70" y="222">You</text></g>
+              <g class="nd"><circle cx="90" cy="34" r="18"/><use href="#av-grandma" x="72" y="16" width="36" height="36"/><text class="nm" x="90" y="64">Linda</text></g>
+              <g class="nd rip"><circle cx="170" cy="34" r="18"/><use href="#av-grandpa" x="152" y="16" width="36" height="36"/><text class="nm" x="170" y="64">Robert</text></g>
+              <g class="nd"><circle cx="70" cy="112" r="18"/><use href="#av-woman" x="52" y="94" width="36" height="36"/><text class="nm" x="70" y="142">Karen</text></g>
+              <g class="nd"><circle cx="190" cy="112" r="18"/><use href="#av-man" x="172" y="94" width="36" height="36"/><text class="nm" x="190" y="142">Mike</text><g class="jt"><circle cx="215" cy="107" r="8.5"/><path transform="translate(209.5 101.5) scale(0.4583)" d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z"/></g></g>
+              <g class="nd me"><circle cx="70" cy="190" r="20"/><use href="#av-woman" x="50" y="170" width="40" height="40"/><text class="nm b" x="70" y="222">You</text></g>
             </svg>
             <figcaption><b>My family</b><span>Your tree</span></figcaption>
           </figure>
@@ -346,12 +358,12 @@
           <figure class="mini">
             <svg viewBox="0 0 260 232" aria-hidden="true">
               <g class="ln"><path d="M108 34 H152"/><path d="M130 34 V76 H100 V94"/><path d="M118 112 H162"/><path d="M140 112 V160"/><path d="M100 160 H180"/><path d="M100 160 V170"/><path d="M180 160 V170"/></g>
-              <g class="nd"><circle cx="90" cy="34" r="18"/><text x="90" y="39">LM</text><text class="nm" x="90" y="64">Linda</text></g>
-              <g class="nd rip"><circle cx="170" cy="34" r="18"/><text x="170" y="39">RM</text><text class="nm" x="170" y="64">Robert</text></g>
-              <g class="nd me"><circle cx="100" cy="112" r="20"/><text x="100" y="117">MM</text><text class="nm b" x="100" y="144">Mike</text></g>
-              <g class="nd"><circle cx="180" cy="112" r="18"/><text x="180" y="117">SM</text><text class="nm" x="180" y="142">Sarah</text><g class="jt"><circle cx="205" cy="107" r="8.5"/><path transform="translate(199.5 101.5) scale(0.4583)" d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z"/></g></g>
-              <g class="nd"><circle cx="100" cy="190" r="18"/><text x="100" y="195">EM</text><text class="nm" x="100" y="222">Emma</text></g>
-              <g class="nd"><circle cx="180" cy="190" r="18"/><text x="180" y="195">NM</text><text class="nm" x="180" y="222">Noah</text></g>
+              <g class="nd"><circle cx="90" cy="34" r="18"/><use href="#av-grandma" x="72" y="16" width="36" height="36"/><text class="nm" x="90" y="64">Linda</text></g>
+              <g class="nd rip"><circle cx="170" cy="34" r="18"/><use href="#av-grandpa" x="152" y="16" width="36" height="36"/><text class="nm" x="170" y="64">Robert</text></g>
+              <g class="nd me"><circle cx="100" cy="112" r="20"/><use href="#av-man" x="80" y="92" width="40" height="40"/><text class="nm b" x="100" y="144">Mike</text></g>
+              <g class="nd"><circle cx="180" cy="112" r="18"/><use href="#av-woman" x="162" y="94" width="36" height="36"/><text class="nm" x="180" y="142">Sarah</text><g class="jt"><circle cx="205" cy="107" r="8.5"/><path transform="translate(199.5 101.5) scale(0.4583)" d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z"/></g></g>
+              <g class="nd"><circle cx="100" cy="190" r="18"/><use href="#av-girl" x="82" y="172" width="36" height="36"/><text class="nm" x="100" y="222">Emma</text></g>
+              <g class="nd"><circle cx="180" cy="190" r="18"/><use href="#av-boy" x="162" y="172" width="36" height="36"/><text class="nm" x="180" y="222">Noah</text></g>
             </svg>
             <figcaption><b>Mike's family</b><span>Your uncle's tree</span></figcaption>
           </figure>
@@ -361,11 +373,11 @@
           <figure class="mini">
             <svg viewBox="0 0 260 232" aria-hidden="true">
               <g class="ln"><path d="M108 34 H152"/><path d="M130 34 V76"/><path d="M100 76 H180"/><path d="M100 76 V92"/><path d="M180 76 V94"/><path d="M180 150 V172"/></g>
-              <g class="nd"><circle cx="90" cy="34" r="18"/><text x="90" y="39">JB</text><text class="nm" x="90" y="64">Jim</text></g>
-              <g class="nd"><circle cx="170" cy="34" r="18"/><text x="170" y="39">CB</text><text class="nm" x="170" y="64">Carol</text></g>
-              <g class="nd me"><circle cx="100" cy="112" r="20"/><text x="100" y="117">SM</text><text class="nm b" x="100" y="144">Sarah</text></g>
-              <g class="nd"><circle cx="180" cy="112" r="18"/><text x="180" y="117">DB</text><text class="nm" x="180" y="142">Dave</text></g>
-              <g class="nd"><circle cx="180" cy="190" r="18"/><text x="180" y="195">LB</text><text class="nm" x="180" y="222">Lily</text></g>
+              <g class="nd"><circle cx="90" cy="34" r="18"/><use href="#av-grandpa" x="72" y="16" width="36" height="36"/><text class="nm" x="90" y="64">Jim</text></g>
+              <g class="nd"><circle cx="170" cy="34" r="18"/><use href="#av-grandma" x="152" y="16" width="36" height="36"/><text class="nm" x="170" y="64">Carol</text></g>
+              <g class="nd me"><circle cx="100" cy="112" r="20"/><use href="#av-woman" x="80" y="92" width="40" height="40"/><text class="nm b" x="100" y="144">Sarah</text></g>
+              <g class="nd"><circle cx="180" cy="112" r="18"/><use href="#av-man" x="162" y="94" width="36" height="36"/><text class="nm" x="180" y="142">Dave</text></g>
+              <g class="nd"><circle cx="180" cy="190" r="18"/><use href="#av-girl" x="162" y="172" width="36" height="36"/><text class="nm" x="180" y="222">Lily</text></g>
             </svg>
             <figcaption><b>Sarah's family</b><span>Your aunt's parents, brother and niece</span></figcaption>
           </figure>
