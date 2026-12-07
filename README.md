@@ -19,3 +19,12 @@ open the installed FamilyVerse app on iOS and Android:
 
 Generated from `hosting/` in the FamilyVerse app repository; make changes
 there and copy them here, so the three sites stay identical.
+
+## At launch
+
+- `index.html`, `terms.html` and `privacy.html` carry
+  `<meta name="robots" content="noindex, nofollow">` so search engines leave
+  the site out until the app is published. Remove that line (and its comment)
+  from the three pages. Keep it on `invite.html` and `404.html`.
+- Fill in `STORE_LINKS` in both `index.html` and `invite.html`.
+- Replace the highlighted placeholders in `terms.html` and `privacy.html`.
