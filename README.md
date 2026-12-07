@@ -11,7 +11,9 @@ open the installed FamilyVerse app on iOS and Android:
 | `.well-known/apple-app-site-association` | iOS universal links (team `3MQ6GBARG5`, app `co.familyverse.app`, path `/invite`) |
 | `.well-known/assetlinks.json` | Android App Links (package `co.familyverse.app`, signing-key SHA-256) |
 | `invite.html` | Shown at `/invite` when the app isn't installed |
-| `index.html`, `404.html`, `logo.png`, `favicon.png` | Simple landing and error pages |
+| `index.html` | Public website: what FamilyVerse does, for whom, privacy, FAQ (store links in `STORE_LINKS`) |
+| `terms.html`, `privacy.html`, `legal.css` | Terms of service and Privacy policy, served at `/terms` and `/privacy` (linked from the app's Settings) |
+| `404.html`, `logo.png`, `favicon.png` | Error page and images |
 | `CNAME` | Custom domain for GitHub Pages |
 | `.nojekyll` | Stops GitHub Pages skipping the `.well-known` folder |
 

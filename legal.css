@@ -1,0 +1,60 @@
+/* Shared styles for /terms and /privacy. Colours match index.html. */
+:root {
+  color-scheme: light;
+  --navy: #1E3A52; --ink: #2B4257; --muted: #5B6B78; --blue: #2F9BE0;
+  --blue-soft: #E3F1FB; --green: #3CC88A; --green-soft: #E2F7EC;
+  --paper: #F5F8FB; --line: #DCE5EC;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+       color: var(--ink); background: var(--paper); line-height: 1.65; font-size: 17px; }
+a { color: #17679A; }
+a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 20; }
+.skip:focus { left: 8px; }
+
+header.site { position: sticky; top: 0; z-index: 10; background: rgba(245, 248, 251, 0.92);
+              backdrop-filter: saturate(160%) blur(10px); -webkit-backdrop-filter: saturate(160%) blur(10px);
+              border-bottom: 1px solid var(--line); }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+.brand img { width: 44px; height: auto; }
+.brand .f { color: var(--green); } .brand .v { color: var(--blue); font-style: italic; }
+header nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; margin-left: 20px; }
+header nav a:hover, header nav a[aria-current] { color: var(--blue); }
+
+.doc { max-width: 780px; margin: 40px auto 64px; background: #fff; border-radius: 24px; padding: 48px 56px;
+       box-shadow: 0 10px 30px rgba(30, 58, 82, 0.08); }
+@media (max-width: 700px) { .doc { margin: 0; border-radius: 0; padding: 32px 22px; } }
+h1, h2, h3 { color: var(--navy); line-height: 1.25; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; margin: 40px 0 10px; padding-top: 8px; scroll-margin-top: 84px; }
+h3 { font-size: 1.05rem; margin: 22px 0 6px; }
+p, li { margin: 0 0 10px; }
+ul { padding-left: 22px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
+.promise { background: var(--green-soft); border-radius: 18px; padding: 20px 24px; margin: 24px 0; }
+.promise strong { color: #1E6E49; }
+.summary { background: var(--blue-soft); border-radius: 18px; padding: 18px 24px; margin: 24px 0; }
+.summary h2 { margin-top: 4px; padding-top: 0; font-size: 1.1rem; }
+.toc { border: 1px solid var(--line); border-radius: 16px; padding: 16px 24px; margin: 24px 0 8px; }
+.toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+@media (max-width: 700px) { .toc ol { columns: 1; } }
+.toc li { margin: 0 0 4px; font-size: 0.95rem; break-inside: avoid; }
+.caps { text-transform: uppercase; font-size: 0.92rem; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { color: var(--navy); background: var(--paper); }
+@media (max-width: 600px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; }
+  td { border: 0; padding: 4px 0; } tr { border-bottom: 1px solid var(--line); padding: 10px 0; } td:first-child { font-weight: 700; color: var(--navy); } }
+/* Details the owner still has to fill in. Remove the <mark> once filled. */
+mark.fill { background: #FFE58F; color: #5A4300; padding: 0 4px; border-radius: 4px; font-weight: 600; }
+
+footer { padding: 8px 0 48px; color: var(--muted); font-size: 0.92rem; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+footer nav a { color: var(--muted); margin-left: 18px; text-decoration: none; }
+footer nav a:first-child { margin-left: 0; }
+footer nav a:hover { color: var(--navy); text-decoration: underline; }

@@ -3,46 +3,677 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>FamilyVerse</title>
-  <meta name="description" content="Build your family tree and stay connected with the people in it.">
+  <title>FamilyVerse: celebrate your family, together</title>
+  <meta name="description" content="Build your family tree, record the milestones that matter, and stay close to extended family and friends, with privacy controls that keep it safe.">
+  <link rel="canonical" href="https://app.familyverse.co/">
   <!-- Link previews (Facebook, WhatsApp, Messages, X...). -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FamilyVerse">
   <meta property="og:url" content="https://app.familyverse.co/">
-  <meta property="og:title" content="FamilyVerse: your family tree, together">
-  <meta property="og:description" content="Build your family tree and stay connected with the people in it.">
+  <meta property="og:title" content="FamilyVerse: celebrate your family, together">
+  <meta property="og:description" content="Build your family tree, record the milestones that matter, and stay close to extended family and friends.">
   <meta property="og:image" content="https://app.familyverse.co/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The FamilyVerse logo: a family holding hands in front of a globe">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#CDDBE7">
   <link rel="icon" type="image/png" href="/favicon.png">
   <style>
-    :root { color-scheme: light; }
+    :root {
+      color-scheme: light;
+      --navy: #1E3A52;
+      --ink: #2B4257;
+      --muted: #5B6B78;
+      --blue: #2F9BE0;
+      --blue-soft: #E3F1FB;
+      --green: #3CC88A;
+      --green-soft: #E2F7EC;
+      --sky: #CDDBE7;
+      --paper: #F5F8FB;
+      --card: #FFFFFF;
+      --line: #DCE5EC;
+      --warm: #F6A04D;
+      --radius: 20px;
+      --shadow: 0 10px 30px rgba(30, 58, 82, 0.10);
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-           background: #F5F8FB; color: #1E3A52; padding: 24px; }
-    main { max-width: 440px; width: 100%; text-align: center; }
-    img.logo { width: 160px; height: auto; }
-    h1 { font-size: 1.4rem; margin: 16px 0 8px; }
-    p { line-height: 1.5; margin: 8px 0; }
-    .muted { color: #5B6B78; font-size: 0.9rem; }
-    .env { display: table; margin: 0 auto 12px; padding: 2px 10px; border-radius: 11px; font-size: 0.8rem; font-weight: 600;
-           background: #E8DEF8; border: 1px solid #7D5260; color: #31111D; }
-    .button { display: inline-block; background: #1E3A52; color: #fff; padding: 12px 24px; border-radius: 24px;
-              text-decoration: none; margin: 8px 4px; font-weight: 600; }
-    .button.secondary { background: #CDDBE7; color: #1E3A52; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+           color: var(--ink); background: var(--paper); line-height: 1.6; font-size: 17px; }
+    img { max-width: 100%; height: auto; }
+    a { color: var(--blue); }
+    h1, h2, h3 { color: var(--navy); line-height: 1.2; margin: 0 0 12px; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); letter-spacing: -0.01em; }
+    h3 { font-size: 1.2rem; }
+    p { margin: 0 0 12px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .eyebrow { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+               color: var(--blue); margin-bottom: 10px; }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 640px; }
+    .center { text-align: center; }
+    .center .lead { margin-left: auto; margin-right: auto; }
+    section { padding: 88px 0; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 20; }
+    .skip:focus { left: 8px; }
+
+    /* Header */
+    header.site { position: sticky; top: 0; z-index: 10; background: rgba(245, 248, 251, 0.92);
+                  backdrop-filter: saturate(160%) blur(10px); -webkit-backdrop-filter: saturate(160%) blur(10px);
+                  border-bottom: 1px solid var(--line); }
+    header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .brand img { width: 44px; height: auto; }
+    .brand .f { color: var(--green); } .brand .v { color: var(--blue); font-style: italic; }
+    nav.top { display: flex; gap: 22px; align-items: center; }
+    nav.top a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    nav.top a:hover { color: var(--blue); }
+    nav.top a.button, nav.top a.button:hover { color: #fff; }
+    @media (max-width: 1000px) { nav.top a:not(.button) { display: none; } }
+
+    .button { display: inline-block; background: var(--navy); color: #fff; padding: 13px 26px; border-radius: 999px;
+              text-decoration: none; font-weight: 700; border: 0; font-size: 1rem; }
+    .button:hover { background: #16304A; }
+    .button.small { padding: 9px 18px; font-size: 0.9rem; }
+    .button.light { background: #fff; color: var(--navy); }
+    .button.ghost { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 2px var(--sky); }
+    .button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+    /* Hero */
+    .hero { padding: 64px 0 80px; background:
+              radial-gradient(900px 420px at 85% 10%, var(--blue-soft), transparent 70%),
+              radial-gradient(700px 380px at 5% 90%, var(--green-soft), transparent 70%); }
+    .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+    .hero h1 .hl { background: linear-gradient(90deg, var(--green), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 14px; align-items: center; }
+    .hero .note { color: var(--muted); font-size: 0.95rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none; }
+    .pills li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+    @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } .phone { margin: 0 auto; } }
+
+    /* Phone mock-up */
+    .phone { width: 320px; max-width: 100%; background: var(--navy); border-radius: 44px; padding: 12px; box-shadow: 0 30px 60px rgba(30, 58, 82, 0.25); }
+    .screen { background: #fff; border-radius: 34px; overflow: hidden; }
+    .screen .bar { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px 8px; font-weight: 700; color: var(--navy); }
+    .screen .crumbs { padding: 0 20px 6px; font-size: 0.78rem; color: var(--muted); }
+    .screen .crumbs b { color: var(--blue); }
+    .screen svg { display: block; width: 100%; height: auto; }
+    .screen .tabs { display: flex; justify-content: space-around; border-top: 1px solid var(--line); padding: 10px 0 14px; font-size: 0.7rem; color: var(--muted); }
+    .screen .tabs span { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .screen .tabs .on { color: var(--navy); font-weight: 700; }
+
+    /* Cards */
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 44px; }
+    @media (max-width: 900px) { .grid3, .grid2 { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+    .card .icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 1.6rem; margin-bottom: 16px; }
+    .card p { color: var(--muted); }
+    .i-blue { background: var(--blue-soft); } .i-green { background: var(--green-soft); } .i-warm { background: #FDEBD8; } .i-lilac { background: #ECE4F8; }
+
+    /* Generations */
+    .gens { background: #fff; }
+    .gen { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 64px; }
+    .gen.flip .text { order: 2; }
+    @media (max-width: 900px) { .gen { grid-template-columns: 1fr; gap: 28px; } .gen.flip .text { order: 0; } }
+    .gen ul { list-style: none; padding: 0; margin: 18px 0 0; }
+    .gen li { padding: 8px 0 8px 34px; position: relative; }
+    .gen li::before { content: "✓"; position: absolute; left: 0; top: 8px; width: 24px; height: 24px; border-radius: 50%;
+                      background: var(--green-soft); color: #1E8A5A; font-weight: 800; font-size: 0.8rem; display: grid; place-items: center; }
+    .who { display: inline-flex; align-items: center; gap: 10px; background: var(--paper); border-radius: 999px; padding: 6px 16px 6px 6px; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+    .who .face { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 1.2rem; background: #fff; }
+
+    /* Timeline mock */
+    .panel { background: var(--paper); border-radius: 28px; padding: 28px; box-shadow: inset 0 0 0 1px var(--line); }
+    .panel h4 { margin: 0 0 16px; color: var(--navy); font-size: 1rem; }
+    .timeline { position: relative; padding-left: 26px; }
+    .timeline::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: var(--sky); }
+    .tl { position: relative; background: #fff; border-radius: 14px; padding: 12px 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(30, 58, 82, 0.06); }
+    .tl::before { content: ""; position: absolute; left: -24px; top: 16px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px #fff; }
+    .tl.g::before { background: var(--green); }
+    .tl .d { font-size: 0.78rem; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.04em; }
+    .tl .t { color: var(--ink); font-size: 0.95rem; }
+
+    /* Feed mock */
+    .feed .item { display: flex; gap: 12px; align-items: flex-start; background: #fff; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(30, 58, 82, 0.06); }
+    .feed .em { font-size: 1.4rem; line-height: 1.2; }
+    .feed .t { font-size: 0.94rem; } .feed .w { font-size: 0.78rem; color: var(--muted); }
+
+    /* Jump section */
+    .jump { background: linear-gradient(180deg, var(--paper), #EAF2F8); }
+
+    /* Linked trees diagram */
+    .linked { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 44px 0 10px; }
+    .mini { margin: 0; background: #fff; border-radius: 22px; padding: 18px 14px 14px; box-shadow: var(--shadow); width: 280px; max-width: 100%; }
+    .mini svg { display: block; width: 100%; height: auto; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .mini .ln path { stroke: #CDDBE7; stroke-width: 2.5; fill: none; }
+    .mini .nd circle { fill: #EEF4F9; stroke: #B8C9D6; stroke-width: 2; }
+    .mini .nd text { text-anchor: middle; font-size: 13px; font-weight: 700; fill: var(--navy); }
+    .mini .nd text.nm { font-size: 11px; font-weight: 500; fill: var(--ink); }
+    .mini .nd text.b { font-weight: 800; }
+    .mini .nd.rip { opacity: 0.6; }
+    .mini .nd.me circle { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 3.5; }
+    .mini .nd.link circle { fill: var(--green-soft); stroke: var(--green); stroke-width: 3; }
+    .mini .nd.link circle.lb { fill: #fff; stroke: var(--green); stroke-width: 1.5; }
+    .mini .nd text.li { font-size: 9px; }
+    .mini figcaption { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 10px; display: flex; flex-direction: column; }
+    .mini figcaption b { color: var(--navy); }
+    .mini figcaption span { font-size: 0.85rem; color: var(--muted); }
+    .hop { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 76px; }
+    .hop .via { font-size: 0.78rem; font-weight: 700; color: #1E7A50; background: var(--green-soft); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+    .hop .ar { font-size: 1.8rem; color: var(--blue); line-height: 1; }
+    .note-small { color: var(--muted); font-size: 0.95rem; margin-top: 14px; }
+    @media (max-width: 960px) { .linked { flex-direction: column; } .hop .ar { transform: rotate(90deg); } .hop { flex-direction: row; gap: 10px; padding: 4px 0; } }
+    .pills li.key { background: var(--green-soft); border-color: #A8E5C8; color: #1E6E49; }
+
+    /* Friends mock */
+    .friends-mock .fr { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(30, 58, 82, 0.06); }
+    .friends-mock .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--navy); font-size: 0.9rem; flex: none; }
+    .friends-mock .who-t { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+    .friends-mock .who-t b { color: var(--navy); font-size: 0.95rem; }
+    .friends-mock .who-t span { color: var(--muted); font-size: 0.8rem; }
+    .friends-mock .act { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; flex: none; }
+    .friends-mock .act.ok { background: var(--green-soft); color: #1E7A50; }
+    .friends-mock .act.no { background: #F3E3E3; color: #9A3A3A; }
+    .friends-mock .badge-chip { margin-top: 16px; background: #FFF6DB; border-radius: 14px; padding: 10px 14px; font-size: 0.9rem; color: #6B5200; }
+
+    /* Privacy */
+    .privacy { background: var(--navy); color: #DCE7F0; }
+    .privacy h2, .privacy h3 { color: #fff; }
+    .privacy .eyebrow { color: #7FD3AE; }
+    .privacy .lead { color: #B9CBDA; }
+    .privacy .card { background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10); }
+    .privacy .card p { color: #B9CBDA; }
+    .privacy .card .icon { background: rgba(255, 255, 255, 0.10); }
+    .settings { background: #fff; position: sticky; top: 96px; color: var(--ink); border-radius: 22px; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); }
+    .settings h4 { margin: 0 0 4px; color: var(--navy); }
+    .settings .sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+    .tag { font-size: 0.8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--blue-soft); color: #17679A; white-space: nowrap; }
+    .tag.hide { background: #F3E3E3; color: #9A3A3A; } .tag.mask { background: #FDEBD8; color: #9A5A17; } .tag.show { background: var(--green-soft); color: #1E7A50; }
+    .split { display: grid; grid-template-columns: 1fr 380px; gap: 48px; align-items: start; margin-top: 44px; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+    /* FAQ */
+    details { background: #fff; border-radius: 16px; padding: 18px 22px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(30, 58, 82, 0.06); }
+    summary { cursor: pointer; font-weight: 700; color: var(--navy); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--blue); }
+    details[open] summary::after { content: "–"; }
+    details p { margin: 12px 0 0; color: var(--muted); }
+    .faq { max-width: 780px; margin: 40px auto 0; }
+
+    /* CTA + footer */
+    .cta { background: linear-gradient(120deg, var(--green), var(--blue)); color: #fff; border-radius: 32px; padding: 56px 32px; text-align: center; }
+    .cta h2 { color: #fff; }
+    .cta p { color: rgba(255, 255, 255, 0.92); max-width: 560px; margin: 0 auto 22px; }
+    footer { padding: 40px 0 56px; color: var(--muted); font-size: 0.92rem; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; }
+    footer nav a { color: var(--muted); margin-left: 18px; text-decoration: none; }
+    footer nav a:first-child { margin-left: 0; }
+    footer nav a:hover { color: var(--navy); text-decoration: underline; }
     [hidden] { display: none !important; }
   </style>
 </head>
 <body>
-  <main>
-    <img class="logo" src="/logo.png" alt="FamilyVerse">
-    <h1>FamilyVerse</h1>
-    <p>Build your family tree and stay connected with the people in it.</p>
-    <p class="muted">Available on iPhone and Android.</p>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="FamilyVerse home">
+        <img src="/logo.png" alt="" width="44" height="37">
+        <span><span class="f">Family</span><span class="v">Verse</span></span>
+      </a>
+      <nav class="top" aria-label="Main">
+        <a href="#linked">Linked trees</a>
+        <a href="#celebrate">Features</a>
+        <a href="#generations">For every generation</a>
+        <a href="#friends">For friends</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a class="button small" href="#get">Get the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Your family, in one place</span>
+          <h1>Celebrate your family. <span class="hl">Keep its story alive.</span></h1>
+          <p class="lead">FamilyVerse is a private home for your family tree that links with your relatives' trees. Record the people and moments that matter, then jump from your tree to your cousins', aunts' and in-laws' to discover your whole extended family.</p>
+          <div class="ctas">
+            <a class="button" href="#get">Get FamilyVerse</a>
+            <a class="button ghost" href="#linked">See how trees link</a>
+          </div>
+          <p class="note">For iPhone, iPad and Android.</p>
+          <ul class="pills" aria-label="Highlights">
+            <li class="key">🔗 Linked family trees</li>
+            <li>🌳 Family tree</li>
+            <li>📸 Milestones</li>
+            <li>🎂 Reminders</li>
+            <li>💬 Messages</li>
+            <li>🔒 You control who sees what</li>
+          </ul>
+        </div>
+
+        <div class="phone" role="img" aria-label="The FamilyVerse app showing a family tree with grandparents, parents and children">
+          <div class="screen">
+            <div class="bar"><span>Mike's family</span><span aria-hidden="true">🔍</span></div>
+            <div class="crumbs">My family › <b>Mike's family</b></div>
+            <svg viewBox="0 0 296 330" aria-hidden="true" font-family="-apple-system, Segoe UI, Roboto, sans-serif">
+              <g stroke="#CDDBE7" stroke-width="2.5" fill="none">
+                <path d="M88 70 V96 H208 V70"/><path d="M148 96 V128"/>
+                <path d="M148 186 V212 H88 V232"/><path d="M148 212 H208 V232"/>
+                <path d="M178 158 H200"/>
+              </g>
+              <!-- grandparents -->
+              <g>
+                <circle cx="88" cy="44" r="24" fill="#E2F7EC" stroke="#3CC88A" stroke-width="2"/>
+                <text x="88" y="50" text-anchor="middle" font-size="16" font-weight="700" fill="#1E3A52">LM</text>
+                <circle cx="208" cy="44" r="24" fill="#EEF2F5" stroke="#B8C4CE" stroke-width="2" opacity="0.75"/>
+                <text x="208" y="50" text-anchor="middle" font-size="16" font-weight="700" fill="#5B6B78">RM</text>
+                <rect x="222" y="18" width="26" height="14" rx="7" fill="#5B6B78"/>
+                <text x="235" y="28" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">RIP</text>
+              </g>
+              <!-- focused parent + partner -->
+              <g>
+                <circle cx="148" cy="158" r="30" fill="#E3F1FB" stroke="#2F9BE0" stroke-width="3.5"/>
+                <text x="148" y="165" text-anchor="middle" font-size="19" font-weight="800" fill="#1E3A52">MM</text>
+                <circle cx="230" cy="158" r="24" fill="#FDEBD8" stroke="#F6A04D" stroke-width="2"/>
+                <text x="230" y="164" text-anchor="middle" font-size="16" font-weight="700" fill="#1E3A52">SM</text>
+                <rect x="171" y="128" width="22" height="16" rx="8" fill="#1E3A52"/>
+                <text x="182" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">6</text>
+              </g>
+              <!-- children -->
+              <g>
+                <circle cx="88" cy="258" r="24" fill="#ECE4F8" stroke="#9B7FD1" stroke-width="2"/>
+                <text x="88" y="264" text-anchor="middle" font-size="16" font-weight="700" fill="#1E3A52">EM</text>
+                <circle cx="208" cy="258" r="24" fill="#E2F7EC" stroke="#3CC88A" stroke-width="2"/>
+                <text x="208" y="264" text-anchor="middle" font-size="16" font-weight="700" fill="#1E3A52">NM</text>
+              </g>
+              <g font-size="10.5" text-anchor="middle" fill="#2B4257">
+                <text x="88" y="82">Linda</text><text x="88" y="94" fill="#5B6B78" font-size="9">Mother</text>
+                <text x="208" y="82">Robert</text><text x="208" y="94" fill="#5B6B78" font-size="9">Father</text>
+                <text x="148" y="203" font-weight="700">Mike</text>
+                <text x="230" y="194">Sarah</text><text x="230" y="206" fill="#5B6B78" font-size="9">Wife</text>
+                <text x="88" y="296">Emma</text><text x="88" y="308" fill="#5B6B78" font-size="9">Daughter</text>
+                <text x="208" y="296">Noah</text><text x="208" y="308" fill="#5B6B78" font-size="9">Son</text>
+              </g>
+            </svg>
+            <div class="tabs" aria-hidden="true">
+              <span class="on">🌳<span>Tree</span></span>
+              <span>📰<span>Feed</span></span>
+              <span>💬<span>Messages</span></span>
+              <span>🤝<span>Friends</span></span>
+              <span>⚙️<span>Settings</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Linked trees: the feature that sets FamilyVerse apart -->
+    <section id="linked" class="jump">
+      <div class="wrap center">
+        <span class="eyebrow">What makes FamilyVerse different</span>
+        <h2>Family trees that link together</h2>
+        <p class="lead">Most family-tree apps give you either a tree of your own, or one giant tree that everyone edits. In FamilyVerse, every family keeps its own tree, and the trees connect through the people they share. Tap a linked relative and you're in their tree, then the next, and the next, discovering just how far your family reaches.</p>
+
+        <div class="linked" role="img" aria-label="Example: your tree links to your Uncle Mike's tree through Mike, and Mike's tree links to his wife Sarah's family tree through Sarah">
+          <figure class="mini">
+            <svg viewBox="0 0 260 232" aria-hidden="true">
+              <g class="ln"><path d="M108 34 H152"/><path d="M130 34 V76"/><path d="M70 76 H190"/><path d="M70 76 V94"/><path d="M190 76 V94"/><path d="M70 150 V172"/></g>
+              <g class="nd"><circle cx="90" cy="34" r="18"/><text x="90" y="39">LM</text><text class="nm" x="90" y="64">Linda</text></g>
+              <g class="nd rip"><circle cx="170" cy="34" r="18"/><text x="170" y="39">RM</text><text class="nm" x="170" y="64">Robert</text></g>
+              <g class="nd"><circle cx="70" cy="112" r="18"/><text x="70" y="117">KJ</text><text class="nm" x="70" y="142">Karen</text></g>
+              <g class="nd link"><circle cx="190" cy="112" r="18"/><text x="190" y="117">MM</text><text class="nm" x="190" y="142">Mike</text><circle class="lb" cx="205" cy="97" r="9"/><text class="li" x="205" y="101">🔗</text></g>
+              <g class="nd me"><circle cx="70" cy="190" r="20"/><text x="70" y="195">AJ</text><text class="nm b" x="70" y="222">You</text></g>
+            </svg>
+            <figcaption><b>My family</b><span>Your tree</span></figcaption>
+          </figure>
+
+          <div class="hop" aria-hidden="true"><span class="via">🔗 Mike</span><span class="ar">→</span></div>
+
+          <figure class="mini">
+            <svg viewBox="0 0 260 232" aria-hidden="true">
+              <g class="ln"><path d="M108 34 H152"/><path d="M130 34 V76 H100 V94"/><path d="M118 112 H162"/><path d="M140 112 V160"/><path d="M100 160 H180"/><path d="M100 160 V170"/><path d="M180 160 V170"/></g>
+              <g class="nd"><circle cx="90" cy="34" r="18"/><text x="90" y="39">LM</text><text class="nm" x="90" y="64">Linda</text></g>
+              <g class="nd rip"><circle cx="170" cy="34" r="18"/><text x="170" y="39">RM</text><text class="nm" x="170" y="64">Robert</text></g>
+              <g class="nd me"><circle cx="100" cy="112" r="20"/><text x="100" y="117">MM</text><text class="nm b" x="100" y="144">Mike</text></g>
+              <g class="nd link"><circle cx="180" cy="112" r="18"/><text x="180" y="117">SM</text><text class="nm" x="180" y="142">Sarah</text><circle class="lb" cx="195" cy="97" r="9"/><text class="li" x="195" y="101">🔗</text></g>
+              <g class="nd"><circle cx="100" cy="190" r="18"/><text x="100" y="195">EM</text><text class="nm" x="100" y="222">Emma</text></g>
+              <g class="nd"><circle cx="180" cy="190" r="18"/><text x="180" y="195">NM</text><text class="nm" x="180" y="222">Noah</text></g>
+            </svg>
+            <figcaption><b>Mike's family</b><span>Your uncle's tree</span></figcaption>
+          </figure>
+
+          <div class="hop" aria-hidden="true"><span class="via">🔗 Sarah</span><span class="ar">→</span></div>
+
+          <figure class="mini">
+            <svg viewBox="0 0 260 232" aria-hidden="true">
+              <g class="ln"><path d="M108 34 H152"/><path d="M130 34 V76"/><path d="M100 76 H180"/><path d="M100 76 V92"/><path d="M180 76 V94"/><path d="M180 150 V172"/></g>
+              <g class="nd"><circle cx="90" cy="34" r="18"/><text x="90" y="39">JB</text><text class="nm" x="90" y="64">Jim</text></g>
+              <g class="nd"><circle cx="170" cy="34" r="18"/><text x="170" y="39">CB</text><text class="nm" x="170" y="64">Carol</text></g>
+              <g class="nd me"><circle cx="100" cy="112" r="20"/><text x="100" y="117">SM</text><text class="nm b" x="100" y="144">Sarah</text></g>
+              <g class="nd"><circle cx="180" cy="112" r="18"/><text x="180" y="117">DB</text><text class="nm" x="180" y="142">Dave</text></g>
+              <g class="nd"><circle cx="180" cy="190" r="18"/><text x="180" y="195">LB</text><text class="nm" x="180" y="222">Lily</text></g>
+            </svg>
+            <figcaption><b>Sarah's family</b><span>Your aunt's parents, brother and niece</span></figcaption>
+          </figure>
+        </div>
+        <p class="note-small">The more relatives join and link their trees, the further everyone can explore.</p>
+
+        <div class="grid3" style="text-align: left;">
+          <div class="card">
+            <div class="icon i-green" aria-hidden="true">🏡</div>
+            <h3>Everyone looks after their own branch</h3>
+            <p>Each person keeps the tree of the family they know best. Nobody else can change your tree, and you don't need to agree with relatives on one shared version.</p>
+          </div>
+          <div class="card">
+            <div class="icon i-blue" aria-hidden="true">🔗</div>
+            <h3>Linked through the people you share</h3>
+            <p>Invite a relative from your tree. When they accept, their place in your tree is linked to their own tree, and you can jump straight into it. Breadcrumbs always lead you back.</p>
+          </div>
+          <div class="card">
+            <div class="icon i-lilac" aria-hidden="true">🔒</div>
+            <h3>Each tree keeps its own privacy</h3>
+            <p>Every owner decides who can open their tree and which details they see. Want to see a tree that isn't shared with you yet? Ask, and the owner decides.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Celebrate -->
+    <section id="celebrate">
+      <div class="wrap center">
+        <span class="eyebrow">Celebrate your family</span>
+        <h2>More than names on a chart</h2>
+        <p class="lead">FamilyVerse turns your family tree into a living record: the people, the stories, the dates you never want to forget.</p>
+        <div class="grid3" style="text-align: left;">
+          <div class="card">
+            <div class="icon i-green" aria-hidden="true">🌳</div>
+            <h3>A tree that's easy to build</h3>
+            <p>Add parents, partners, children and siblings in a few taps, or import from your phone's contacts. Already have a tree elsewhere? Bring it in from a GEDCOM file.</p>
+          </div>
+          <div class="card">
+            <div class="icon i-blue" aria-hidden="true">📸</div>
+            <h3>Milestones with photos</h3>
+            <p>Give each person a timeline of the moments that shaped them: a wedding, a move across the world, a first day at school. Add a photo to bring each one to life.</p>
+          </div>
+          <div class="card">
+            <div class="icon i-warm" aria-hidden="true">🎂</div>
+            <h3>Never miss an occasion</h3>
+            <p>Every morning, FamilyVerse reminds you of birthdays and anniversaries coming up that week, and gently marks the anniversaries of loved ones who have passed.</p>
+          </div>
+        </div>
+        <div class="grid2" style="text-align: left;">
+          <div class="card">
+            <div class="icon i-lilac" aria-hidden="true">🏅</div>
+            <h3>Badges along the way</h3>
+            <p>Earn badges as you grow your tree, link with relatives and make friends, from Seedling all the way to Banyan, and share them with the family.</p>
+          </div>
+          <div class="card">
+            <div class="icon i-blue" aria-hidden="true">💬</div>
+            <h3>Talk to each other</h3>
+            <p>Send private messages to family and friends on FamilyVerse, and see what's new in your feed when relatives add someone or share their tree.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Generations -->
+    <section id="generations" class="gens">
+      <div class="wrap">
+        <div class="center">
+          <span class="eyebrow">For every generation</span>
+          <h2>Everyone has a part of the story to tell</h2>
+          <p class="lead">Grandparents hold memories no one else has. Parents are living the chapters their children will one day want to read. FamilyVerse gives each of them a place to write.</p>
+        </div>
+
+        <div class="gen">
+          <div class="text">
+            <div class="who"><span class="face" aria-hidden="true">👵</span>For grandparents</div>
+            <h3 style="font-size: 1.6rem;">Pass down the family history</h3>
+            <p>Record the generations you remember: the grandparents your grandchildren never met, the village they came from, how they met and what they built. It stays safe for the people who come after you.</p>
+            <ul>
+              <li>Add ancestors and relatives who have passed, with dates of birth and death</li>
+              <li>Write a short biography and a timeline of milestones for each person</li>
+              <li>Attach old photographs so faces aren't forgotten</li>
+              <li>Invite children and grandchildren to link their own trees to yours</li>
+            </ul>
+          </div>
+          <div class="panel" role="img" aria-label="Example milestone timeline for a grandfather">
+            <h4>Robert's milestones</h4>
+            <div class="timeline">
+              <div class="tl"><div class="d">1948</div><div class="t">Born in Dayton, Ohio, the youngest of five</div></div>
+              <div class="tl"><div class="d">June 1971</div><div class="t">Married Linda in Columbus</div></div>
+              <div class="tl"><div class="d">1979</div><div class="t">Opened the family hardware store on Main Street</div></div>
+              <div class="tl g"><div class="d">12 March 2008</div><div class="t">Celebrated with all eleven grandchildren</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gen flip">
+          <div class="text">
+            <div class="who"><span class="face" aria-hidden="true">👪</span>For parents</div>
+            <h3 style="font-size: 1.6rem;">Capture the years that fly by</h3>
+            <p>Keep your own branch up to date: your partner, your children, and the moments you'll want to look back on. When the kids are grown, the story of their childhood will be waiting for them.</p>
+            <ul>
+              <li>Build your immediate family and connect it to both sides of the family</li>
+              <li>Note first steps, first days at school, graduations and family moves</li>
+              <li>Get reminders for nieces' and nephews' birthdays and relatives' anniversaries</li>
+              <li>Share updates with the relatives you choose, nobody else</li>
+            </ul>
+          </div>
+          <div class="panel feed" role="img" aria-label="Example feed with family updates and reminders">
+            <h4>Your feed</h4>
+            <div class="item"><span class="em" aria-hidden="true">🎂</span><div><div class="t">Emma's birthday is in 3 days</div><div class="w">Today, 7:00</div></div></div>
+            <div class="item"><span class="em" aria-hidden="true">💍</span><div><div class="t">Tom and Karen celebrate 25 years together tomorrow</div><div class="w">Today, 7:00</div></div></div>
+            <div class="item"><span class="em" aria-hidden="true">🌳</span><div><div class="t">Aunt Susan added Jacob to her family tree.</div><div class="w">2 hours ago</div></div></div>
+            <div class="item"><span class="em" aria-hidden="true">🕯️</span><div><div class="t">Remembering Grandpa Robert today</div><div class="w">Yesterday</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- For friends -->
+    <section id="friends">
+      <div class="wrap">
+        <div class="gen" style="margin-top: 0;">
+          <div class="text">
+            <div class="who"><span class="face" aria-hidden="true">🤝</span>For friends</div>
+            <h2>Friends are family too</h2>
+            <p>Some friends are as close as family: the college roommate, the neighbor who's been at every birthday, the godparent. Add them as friends and you can see each other's family trees and stay in touch.</p>
+            <ul>
+              <li>Add friends by email. If they're not on FamilyVerse yet, they get an email invitation, and your friend request is waiting for them when they join</li>
+              <li>When a friend accepts, you can each open the other's family tree</li>
+              <li>Friends see only what you choose. By default they see birth years, not full dates, and no email addresses, phone numbers or milestones</li>
+              <li>Message friends privately, and remove a friend at any time, which also ends their access to your tree</li>
+              <li>Declining a request is discreet: the sender is never told</li>
+            </ul>
+          </div>
+          <div class="panel friends-mock" role="img" aria-label="Example Friends screen with a pending request and a list of friends">
+            <h4>Pending requests (1)</h4>
+            <div class="fr">
+              <span class="av" style="background: #FDEBD8;">BC</span>
+              <div class="who-t"><b>Ben Carter</b><span>Wants to be friends</span></div>
+              <span class="act ok" aria-hidden="true">✓</span><span class="act no" aria-hidden="true">✕</span>
+            </div>
+            <h4 style="margin-top: 20px;">Friends (3)</h4>
+            <div class="fr">
+              <span class="av" style="background: #E2F7EC;">JP</span>
+              <div class="who-t"><b>Jessica Park</b><span>View tree · Message</span></div>
+            </div>
+            <div class="fr">
+              <span class="av" style="background: #E3F1FB;">CW</span>
+              <div class="who-t"><b>Chris Walker</b><span>View tree · Message</span></div>
+            </div>
+            <div class="fr">
+              <span class="av" style="background: #ECE4F8;">ML</span>
+              <div class="who-t"><b>Maria Lopez</b><span>View tree · Message</span></div>
+            </div>
+            <div class="badge-chip">🏅 You earned the <b>First Friend</b> badge!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section id="privacy" class="privacy">
+      <div class="wrap">
+        <span class="eyebrow">Privacy and security</span>
+        <h2>Your family's details stay in the family</h2>
+        <p class="lead">Your tree is private until you share it. Then you decide, detail by detail, what each group of people can see.</p>
+        <p style="margin-top: 18px; font-weight: 700; color: #7FD3AE; font-size: 1.1rem;">We never sell your data or use it for advertising.</p>
+
+        <div class="split">
+          <div class="grid2" style="margin-top: 0;">
+            <div class="card">
+              <div class="icon" aria-hidden="true">👁️</div>
+              <h3>You choose who sees your tree</h3>
+              <p>Only the relatives you link with, the friends you accept and the people you approve can open your tree. You can stop sharing at any time.</p>
+            </div>
+            <div class="card">
+              <div class="icon" aria-hidden="true">🎚️</div>
+              <h3>Control every detail</h3>
+              <p>Show a birth date in full, the year only or not at all. Mask email addresses and phone numbers. Hidden details never leave our servers.</p>
+            </div>
+            <div class="card">
+              <div class="icon" aria-hidden="true">📵</div>
+              <h3>No screenshots of other trees</h3>
+              <p>When you view someone else's tree on a phone, screenshots and screen recording are blocked, so their family's details aren't copied.</p>
+            </div>
+            <div class="card">
+              <div class="icon" aria-hidden="true">🛡️</div>
+              <h3>Private by design</h3>
+              <p>There are no analytics or advertising trackers in the app. You can export your tree, or delete your account and everything in it.</p>
+            </div>
+            <div class="card">
+              <div class="icon" aria-hidden="true">🔐</div>
+              <h3>Encrypted, in transit and at rest</h3>
+              <p>Everything travels over encrypted connections and is stored encrypted. Photos are private too: their links don't work for anyone who isn't allowed to see them.</p>
+            </div>
+            <div class="card">
+              <div class="icon" aria-hidden="true">🗝️</div>
+              <h3>Checked on every request</h3>
+              <p>You sign in with a one-time code sent to your email, so there's no password to steal. Our servers check every request against each owner's settings, so nobody sees more than they've been allowed to.</p>
+            </div>
+          </div>
+
+          <div class="settings" role="img" aria-label="Example privacy settings: what friends can see">
+            <h4>Friends and others</h4>
+            <div class="sub">What people outside your linked family see</div>
+            <div class="row"><span>Photo</span><span class="tag show">Show</span></div>
+            <div class="row"><span>Date of birth</span><span class="tag">Year only</span></div>
+            <div class="row"><span>Place of birth</span><span class="tag show">Show</span></div>
+            <div class="row"><span>Email</span><span class="tag hide">Hide</span></div>
+            <div class="row"><span>Phone</span><span class="tag mask">Masked ••3210</span></div>
+            <div class="row"><span>Milestones</span><span class="tag hide">Hide</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages -->
+    <section>
+      <div class="wrap center">
+        <span class="eyebrow">Made for families everywhere</span>
+        <h2>In your language</h2>
+        <p class="lead">FamilyVerse follows your phone's language and shows dates the way your family writes them. We're bringing it to the languages supported on iPhone and Android, so every generation can use it in the language they're most at home in.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="center">
+          <span class="eyebrow">Questions</span>
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>How is FamilyVerse different from other family-tree apps?</summary>
+            <p>Most apps give you either a private tree of your own or one giant tree that everyone edits. In FamilyVerse each person keeps their own tree, and the trees link through the relatives they share, so you can jump from tree to tree across your extended family. Each owner still decides who sees their tree and what they see.</p>
+          </details>
+          <details>
+            <summary>Who can use FamilyVerse?</summary>
+            <p>FamilyVerse accounts are for adults aged 18 and over. Parents can still add their children to their own family tree and record their milestones.</p>
+          </details>
+          <details>
+            <summary>Which devices does it work on?</summary>
+            <p>FamilyVerse works on iPhone and iPad (iOS 15 or later) and on Android phones and tablets (Android 7.0 or later).</p>
+          </details>
+          <details>
+            <summary>Do my relatives need FamilyVerse to be in my tree?</summary>
+            <p>No. You can add anyone, including relatives who have passed away. If a relative joins later, you can invite them to link their account to their place in your tree.</p>
+          </details>
+          <details>
+            <summary>Who can see my family tree?</summary>
+            <p>Nobody, until you share it. Relatives who accept your invitation, friends you accept and people whose access requests you approve can view it, read-only, and only the details your privacy settings allow. Names and how people are related are always shown to the people you share with.</p>
+          </details>
+          <details>
+            <summary>Can I bring in a tree I've already made?</summary>
+            <p>Yes. FamilyVerse imports GEDCOM files, the standard format most family-tree websites and programs can export. You can export your FamilyVerse tree as GEDCOM too.</p>
+          </details>
+          <details>
+            <summary>Do you sell my data or use it for ads?</summary>
+            <p>Never. We don't sell your personal information or anything in your family tree, we don't use it to show or target ads, and the app has no advertising or analytics trackers. Read our <a href="/privacy">privacy policy</a>.</p>
+          </details>
+          <details>
+            <summary>What happens if I delete my account?</summary>
+            <p>Your profile, tree, milestones, photos, messages and friendships are deleted, and anyone you shared your tree with loses access.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get the app -->
+    <section id="get" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="cta">
+          <h2>Start your family's story today</h2>
+          <p>Add yourself, then your parents, your children and your grandparents. Invite them in, and watch your family's universe grow.</p>
+          <div id="stores" hidden>
+            <a id="ios" class="button light" hidden>Download on the App Store</a>
+            <a id="android" class="button light" hidden>Get it on Google Play</a>
+          </div>
+          <p id="soon" style="font-weight: 700; margin: 0 auto;">Coming soon to the App Store and Google Play.</p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> FamilyVerse</span>
+      <nav aria-label="Legal">
+        <a href="/terms">Terms of service</a>
+        <a href="/privacy">Privacy policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Fill these in once the app is published (same links as invite.html).
+    // While both are empty, the "Coming soon" line shows instead of buttons.
+    const STORE_LINKS = {
+      ios: '',      // e.g. https://apps.apple.com/app/id0000000000
+      android: '',  // e.g. https://play.google.com/store/apps/details?id=co.familyverse.app
+    };
+    for (const [id, url] of Object.entries(STORE_LINKS)) {
+      if (!url) continue;
+      const a = document.getElementById(id);
+      a.href = url;
+      a.hidden = false;
+      document.getElementById('stores').hidden = false;
+      document.getElementById('soon').hidden = true;
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
