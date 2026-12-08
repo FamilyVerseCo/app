@@ -17,10 +17,12 @@
   <meta property="og:image" content="https://app.familyverse.co/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The FamilyVerse logo: a family holding hands in front of a globe">
+  <meta property="og:image:alt" content="The FamilyVerse logo: three linked rings with a sprout, and the words “celebrate your family, together”">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#CDDBE7">
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <style>
     :root {
       color-scheme: light;
@@ -67,8 +69,8 @@
                   border-bottom: 1px solid var(--line); }
     header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 88px; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 2rem; letter-spacing: -0.01em; }
-    .brand img { width: 60px; height: auto; }
-    @media (max-width: 600px) { header.site .wrap { height: 72px; } .brand { font-size: 1.6rem; } .brand img { width: 48px; } }
+    .brand img { height: 50px; width: auto; display: block; }
+    @media (max-width: 600px) { header.site .wrap { height: 72px; } .brand { font-size: 1.6rem; } .brand img { height: 40px; } }
     .brand .f { color: var(--green); } .brand .v { color: var(--blue); font-style: italic; }
     nav.top { display: flex; gap: 22px; align-items: center; }
     nav.top a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
@@ -244,8 +246,7 @@
   <header class="site">
     <div class="wrap">
       <a class="brand" href="/" aria-label="FamilyVerse home">
-        <img src="/globe.png" alt="" width="60" height="60">
-        <span><span class="f">Family</span><span class="v">Verse</span></span>
+        <img src="/logo.svg" alt="FamilyVerse" width="210" height="50">
       </a>
       <nav class="top" aria-label="Main">
         <a href="#linked">Linked trees</a>

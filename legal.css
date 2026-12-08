@@ -21,8 +21,8 @@ header.site { position: sticky; top: 0; z-index: 10; background: rgba(245, 248, 
 header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 88px; gap: 16px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 2rem; letter-spacing: -0.01em; }
-.brand img { width: 60px; height: auto; }
-@media (max-width: 600px) { header.site .wrap { height: 72px; } .brand { font-size: 1.6rem; } .brand img { width: 48px; } }
+.brand img { height: 50px; width: auto; display: block; }
+@media (max-width: 600px) { header.site .wrap { height: 72px; } .brand { font-size: 1.6rem; } .brand img { height: 40px; } }
 .brand .f { color: var(--green); } .brand .v { color: var(--blue); font-style: italic; }
 header nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; margin-left: 20px; }
 header nav a:hover, header nav a[aria-current] { color: var(--blue); }
