@@ -18,7 +18,7 @@ open the installed FamilyVerse app on iOS and Android:
 | `.nojekyll` | Stops GitHub Pages skipping the `.well-known` folder |
 
 Generated from `hosting/` in the FamilyVerse app repository; make changes
-there and copy them here, so the three sites stay identical.
+there and copy them here, so the sites stay identical.
 
 ## At launch
 
