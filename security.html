@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Keep out of search results until the app is published; remove this line at launch. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Security · FamilyVerse</title>
+  <meta name="description" content="How FamilyVerse protects your family tree, photos, recordings and messages, what you can do to stay safe, and how to report a security problem.">
+  <link rel="canonical" href="https://app.familyverse.co/security">
+  <meta name="theme-color" content="#EAF3EC">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/legal.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="FamilyVerse home">
+        <img src="/logo.svg" alt="FamilyVerse" width="269" height="64">
+      </a>
+      <nav aria-label="Legal">
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/security" aria-current="page">Security</a>
+        <a href="/child-safety">Child safety</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="doc">
+    <h1>Security</h1>
+    <p class="meta">Updated December 9, 2026</p>
+
+    <p>Your family tree holds things you wouldn't share with strangers: names, dates, photos, the voices of people you love. This page explains how FamilyVerse keeps them safe, what you can do yourself, and how to tell us if you find a problem.</p>
+
+    <div class="summary">
+      <h2>In short</h2>
+      <ul>
+        <li>There are no passwords to steal: you sign in with a one-time code sent to your email.</li>
+        <li>Everything travels over encrypted connections and is stored encrypted.</li>
+        <li>Our servers check every request against the owner's privacy settings, so details you hide never reach anyone else's device.</li>
+        <li>Photos and voice recordings are private files. Their links don't work for anyone who isn't signed in and allowed to see them.</li>
+        <li>There are no advertising or analytics trackers in the app.</li>
+        <li>Found a security problem? Email <a href="mailto:security@familyverse.co">security@familyverse.co</a>.</li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="#signin">Signing in</a></li>
+        <li><a href="#access">Who can see what</a></li>
+        <li><a href="#encryption">Encryption</a></li>
+        <li><a href="#files">Photos and recordings</a></li>
+        <li><a href="#devices">On your phone</a></li>
+        <li><a href="#abuse">Protection from misuse</a></li>
+        <li><a href="#infrastructure">Where it runs</a></li>
+        <li><a href="#deletion">Deleting your data</a></li>
+        <li><a href="#you">What you can do</a></li>
+        <li><a href="#report">Reporting a security problem</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="signin">1. Signing in</h2>
+    <ul>
+      <li><strong>No passwords.</strong> To sign in, you enter your email address and we send you a one-time code. There's no password to guess, reuse or leak, and signing in with someone else's account means getting into their email.</li>
+      <li><strong>Codes expire quickly.</strong> A code works once and only for 5 minutes. You can ask for a new one after a minute, and repeated attempts are limited.</li>
+      <li><strong>Sessions end cleanly.</strong> When you sign out, or your session ends, the app returns to the sign-in screen. When someone else signs in on the same device, nothing from the previous account is shown.</li>
+    </ul>
+
+    <h2 id="access">2. Who can see what</h2>
+    <ul>
+      <li><strong>Checked on the server, every time.</strong> Access rules are enforced by our database on every request, not just by the app. Even someone who built their own app couldn't read a tree, photo or message they haven't been allowed to see.</li>
+      <li><strong>Hidden details stay on our servers.</strong> When someone views your tree, our servers apply your privacy settings before sending anything. A birth date you show as the year only, or an email address you mask, is never sent to their device in full.</li>
+      <li><strong>Roles on shared trees.</strong> Family members who work on your tree have a role you choose. Co-owners and editors can change it; viewers can only look. Only owners and co-owners can invite people, change privacy settings or remove members.</li>
+      <li><strong>Only you link your account.</strong> Your place in someone's tree is linked to your account only when you accept their invitation.</li>
+      <li><strong>Messages</strong> can only be sent between people who are connected right now, as linked family or friends. They're protected by the same access rules, but they aren't end-to-end encrypted.</li>
+    </ul>
+
+    <h2 id="encryption">3. Encryption</h2>
+    <ul>
+      <li><strong>In transit:</strong> the app and this website talk to our servers only over HTTPS (TLS).</li>
+      <li><strong>At rest:</strong> your database, photos and recordings are stored encrypted by our hosting provider, and so are its backups.</li>
+    </ul>
+
+    <h2 id="files">4. Photos and recordings</h2>
+    <ul>
+      <li>Photos and voice recordings are stored in private storage, never on public links. Each request for a file must come from a signed-in person who is allowed to see it.</li>
+      <li>Recordings play through links that expire after an hour.</li>
+      <li>Photos are resized on your device before they're uploaded, and only common image and audio formats are accepted.</li>
+      <li>The app uses your microphone only while you're recording, after asking your permission, and only the recordings you save are uploaded.</li>
+      <li>Photos and recordings that are replaced, removed or no longer used are deleted from storage every night.</li>
+    </ul>
+
+    <h2 id="devices">5. On your phone</h2>
+    <ul>
+      <li><strong>No screenshots of other families' trees.</strong> While you're viewing someone else's tree on a phone, screenshots and screen recording are blocked, so their details can't be copied.</li>
+      <li><strong>No trackers.</strong> The app contains no advertising, analytics or crash-reporting tools from other companies.</li>
+      <li><strong>Error reports without your family's details.</strong> When something goes wrong, the app sends us a short report so we can fix it. Email addresses, names, identifiers and long numbers are removed on your device before it's sent.</li>
+      <li><strong>Bug reports you can check first.</strong> If you include a screenshot with a bug report, names, photos, messages and typed text are greyed out first, screenshots of someone else's tree are never sent, and you see exactly what we'll receive.</li>
+    </ul>
+
+    <h2 id="abuse">6. Protection from misuse</h2>
+    <ul>
+      <li><strong>Limits on emails.</strong> Invitations and friend requests are limited per person and per day, so FamilyVerse can't be used to flood someone's inbox.</li>
+      <li><strong>Blocking.</strong> If you block someone, neither of you can see the other's tree, photos or milestones, message each other or send requests. They aren't told.</li>
+      <li><strong>Reporting.</strong> You can report a person's details or photo, a milestone, a message, a post, a comment, a tribute or someone's behavior. Reports go straight to our moderators, and nobody is told who reported them. See our <a href="/child-safety">Child safety standards</a>.</li>
+      <li><strong>Accounts are for adults.</strong> You must be 18 or over to have an account.</li>
+    </ul>
+
+    <h2 id="infrastructure">7. Where it runs</h2>
+    <p>FamilyVerse runs on a small number of well-known providers, each of which may use your information only to provide their service to us:</p>
+    <table>
+      <thead><tr><th>Provider</th><th>What they do</th></tr></thead>
+      <tbody>
+        <tr><td>Supabase</td><td>Our database, private file storage, server functions and sign-in.</td></tr>
+        <tr><td>Resend</td><td>Sends our emails, such as invitations and account notices.</td></tr>
+        <tr><td>GitHub</td><td>Hosts this website.</td></tr>
+      </tbody>
+    </table>
+    <p>Secret keys for these services are kept on our servers, never in the app.</p>
+
+    <h2 id="deletion">8. Deleting your data</h2>
+    <p>You can delete people from your tree, or your whole account, at any time (Settings → Delete my account). Deleting your account removes your profile, tree, photos, recordings, messages, posts and tributes, and your sign-in. People you shared your tree with lose access straight away. If family members work on your tree with you, a co-owner takes it over instead. Our <a href="/privacy#retention">Privacy policy</a> explains exactly what's deleted and how long backups last.</p>
+
+    <h2 id="you">9. What you can do</h2>
+    <ul>
+      <li><strong>Protect your email account.</strong> Signing in to FamilyVerse goes through your email, so use a strong password and two-step verification there.</li>
+      <li><strong>Never share a sign-in code.</strong> FamilyVerse will never ask you for one. If you get a code you didn't ask for, someone typed your address; ignore it.</li>
+      <li><strong>Lock your phone</strong> with a passcode or biometrics, and sign out on devices you share.</li>
+      <li><strong>Review who sees your tree</strong> in Settings now and then, and remove access you no longer want to give.</li>
+      <li><strong>Think before adding contact details</strong> for living relatives, especially children. Mask or hide them if they don't need to be seen.</li>
+      <li><strong>Only install FamilyVerse</strong> from the App Store or Google Play.</li>
+    </ul>
+
+    <h2 id="report">10. Reporting a security problem</h2>
+    <p>If you think you've found a security weakness in FamilyVerse, please tell us at <a href="mailto:security@familyverse.co">security@familyverse.co</a>. Include what you found, how to reproduce it and what it could affect. We'll confirm we've received it, keep you updated and let you know when it's fixed.</p>
+    <p>While investigating, please:</p>
+    <ul>
+      <li>use only accounts you own or have permission to use, and don't access, change or keep other people's information;</li>
+      <li>don't disrupt the service: no denial-of-service attacks, spam or automated attacks on sign-in;</li>
+      <li>don't use social engineering or physical attacks against us or our users;</li>
+      <li>give us reasonable time to fix the problem before you share it with anyone.</li>
+    </ul>
+    <p>If you act in good faith and follow these guidelines, we won't take legal action against you for your research. We don't run a paid bug bounty, but we're grateful for every report, and we'll thank you publicly if you'd like.</p>
+    <p>To report content or behavior that worries you, rather than a technical problem, use Report in the app or email <a href="mailto:safety@familyverse.co">safety@familyverse.co</a>. For questions about your personal information, email <a href="mailto:privacy@familyverse.co">privacy@familyverse.co</a>.</p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> FamilyVerse</span>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/terms">Terms of service</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/security">Security</a>
+        <a href="/child-safety">Child safety</a>
+      </nav>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

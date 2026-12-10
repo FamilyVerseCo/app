@@ -1,0 +1,5 @@
+Contact: mailto:security@familyverse.co
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://app.familyverse.co/.well-known/security.txt
+Policy: https://app.familyverse.co/security#report
