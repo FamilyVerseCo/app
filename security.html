@@ -43,6 +43,7 @@
         <li>Everything travels over encrypted connections and is stored encrypted.</li>
         <li>Our servers check every request against the owner's privacy settings, so details you hide never reach anyone else's device.</li>
         <li>Photos and voice recordings are private files. Their links don't work for anyone who isn't signed in and allowed to see them.</li>
+        <li>When our staff access the database directly, it's recorded automatically, and the records are reviewed every day.</li>
         <li>There are no analytics trackers in the app, and its ads are never personalised or based on your family's information.</li>
         <li>Found a security problem? Email <a href="mailto:security@familyverse.co">security@familyverse.co</a>.</li>
       </ul>
@@ -52,6 +53,7 @@
       <ol>
         <li><a href="#signin">Signing in</a></li>
         <li><a href="#access">Who can see what</a></li>
+        <li><a href="#staff">Staff access to your data</a></li>
         <li><a href="#encryption">Encryption</a></li>
         <li><a href="#files">Photos and recordings</a></li>
         <li><a href="#devices">On your phone</a></li>
@@ -76,17 +78,30 @@
       <li><strong>Hidden details stay on our servers.</strong> When someone views your tree, our servers apply your privacy settings before sending anything. A birth date you show as the year only, or an email address you mask, is never sent to their device in full.</li>
       <li><strong>Roles on shared trees.</strong> Family members who work on your tree have a role you choose. Co-owners and editors can change it; viewers can only look. Only owners and co-owners can invite people, change privacy settings or remove members.</li>
       <li><strong>Only you link your account.</strong> Your place in someone's tree is linked to your account only when you accept their invitation.</li>
-      <li><strong>Our own staff</strong> don't browse your information. They may look at it only to review a report, help you when you ask, meet a legal obligation, or deal with a security problem or fault. Every direct access to our database is recorded automatically, and a daily summary of it is reviewed. See <a href="/privacy#staff">Inside FamilyVerse</a>.</li>
+      <li><strong>Our own staff</strong> don't browse your information. They may look at it only to review a report, help you when you ask, meet a legal obligation, or deal with a security problem or fault. Every direct access to our database is recorded and reviewed (<a href="#staff">section 3</a>).</li>
       <li><strong>Messages</strong> can only be sent between people who are connected right now, as linked family or friends. They're protected by the same access rules, but they aren't end-to-end encrypted.</li>
     </ul>
 
-    <h2 id="encryption">3. Encryption</h2>
+    <h2 id="staff">3. Staff access to your data</h2>
+    <p>Your information is protected by encryption while it travels and where it's stored, but it isn't encrypted end to end. The database's disks and backups are encrypted by our hosting provider, so someone who got hold of the disks or backup files couldn't read them. Inside the running database, though, information is readable by anyone with valid credentials to it. That's how our servers apply your privacy settings, and it means a small number of people who run FamilyVerse can technically reach it. This is how we limit that access and make it visible:</p>
+    <ul>
+      <li><strong>Only for a reason.</strong> Staff may look at your information only to review something that was reported, to help you when you ask, to meet a legal obligation, or to deal with a security problem or a fault that can't be fixed any other way. They look only at what that reason needs.</li>
+      <li><strong>Few people, least access.</strong> Only the people who run the service can reach the production database, each with the lowest level of access that lets them do their work.</li>
+      <li><strong>Every direct access is recorded.</strong> Staff reach the database only in ways that are recorded. The database itself records each statement they run: who ran it, when, and which parts of the database it read or changed. The app's own requests aren't part of these records, so they show only what people did.</li>
+      <li><strong>Reviewed every day.</strong> Every day, an automatic summary of the previous day's staff access goes to our administrator: who, when, how much and which parts of the database, never the contents. Each access is checked against the reason the person wrote down for it.</li>
+      <li><strong>Written down.</strong> Whenever someone looks at a user's content, they note the date, the reason and what they looked at.</li>
+      <li><strong>No copies.</strong> Staff don't download your information, photos or recordings to their own devices, take screenshots of them, or paste them into other tools, including AI assistants.</li>
+      <li><strong>Consequences.</strong> Anyone who breaks these rules loses their access.</li>
+    </ul>
+    <p>Recording doesn't stop someone with access from looking, but it means any look is noticed and has to be explained. The staff of our hosting providers are bound by those companies' own security controls and by our agreements with them (<a href="#infrastructure">section 8</a>). Our <a href="/privacy#staff">Privacy policy</a> describes the same rules.</p>
+
+    <h2 id="encryption">4. Encryption</h2>
     <ul>
       <li><strong>In transit:</strong> the app and this website talk to our servers only over HTTPS (TLS).</li>
       <li><strong>At rest:</strong> your database, photos and recordings are stored encrypted by our hosting provider, and so are its backups.</li>
     </ul>
 
-    <h2 id="files">4. Photos and recordings</h2>
+    <h2 id="files">5. Photos and recordings</h2>
     <ul>
       <li>Photos and voice recordings are stored in private storage, never on public links. Each request for a file must come from a signed-in person who is allowed to see it.</li>
       <li>Recordings play through links that expire after an hour.</li>
@@ -95,7 +110,7 @@
       <li>Photos and recordings that are replaced, removed or no longer used are deleted from storage every night.</li>
     </ul>
 
-    <h2 id="devices">5. On your phone</h2>
+    <h2 id="devices">6. On your phone</h2>
     <ul>
       <li><strong>No screenshots of other families' trees.</strong> While you're viewing someone else's tree on a phone, screenshots and screen recording are blocked, so their details can't be copied.</li>
       <li><strong>No tracking.</strong> The app contains no analytics or crash-reporting tools from other companies. Its only outside software is Google's, for non-personalised ads in the feed on Android and iPhone, without advertising identifiers. See <a href="/privacy#ads">Ads from Google</a>.</li>
@@ -103,7 +118,7 @@
       <li><strong>Bug reports you can check first.</strong> If you include a screenshot with a bug report, names, photos, messages and typed text are greyed out first, screenshots of someone else's tree are never sent, and you see exactly what we'll receive.</li>
     </ul>
 
-    <h2 id="abuse">6. Protection from misuse</h2>
+    <h2 id="abuse">7. Protection from misuse</h2>
     <ul>
       <li><strong>Limits on emails.</strong> Invitations and friend requests are limited per person and per day, so FamilyVerse can't be used to flood someone's inbox.</li>
       <li><strong>Blocking.</strong> If you block someone, neither of you can see the other's tree, photos or milestones, message each other or send requests. They aren't told.</li>
@@ -111,7 +126,7 @@
       <li><strong>Accounts are for adults.</strong> You must be 18 or over to have an account.</li>
     </ul>
 
-    <h2 id="infrastructure">7. Where it runs</h2>
+    <h2 id="infrastructure">8. Where it runs</h2>
     <p>FamilyVerse runs on a small number of well-known providers, each of which may use your information only to provide their service to us:</p>
     <table>
       <thead><tr><th>Provider</th><th>What they do</th></tr></thead>
@@ -123,10 +138,10 @@
     </table>
     <p>Secret keys for these services are kept on our servers, never in the app.</p>
 
-    <h2 id="deletion">8. Deleting your data</h2>
+    <h2 id="deletion">9. Deleting your data</h2>
     <p>You can delete people from your tree, or your whole account, at any time (Settings → Delete my account). Deleting your account removes your profile, tree, photos, recordings, messages, posts and tributes, and your sign-in. People you shared your tree with lose access straight away. If family members work on your tree with you, a co-owner takes it over instead. Our <a href="/privacy#retention">Privacy policy</a> explains exactly what's deleted and how long backups last.</p>
 
-    <h2 id="you">9. What you can do</h2>
+    <h2 id="you">10. What you can do</h2>
     <ul>
       <li><strong>Protect your email account.</strong> Signing in to FamilyVerse goes through your email, so use a strong password and two-step verification there.</li>
       <li><strong>Never share a sign-in code.</strong> FamilyVerse will never ask you for one. If you get a code you didn't ask for, someone typed your address; ignore it.</li>
@@ -136,7 +151,7 @@
       <li><strong>Only install FamilyVerse</strong> from the App Store or Google Play.</li>
     </ul>
 
-    <h2 id="report">10. Reporting a security problem</h2>
+    <h2 id="report">11. Reporting a security problem</h2>
     <p>If you think you've found a security weakness in FamilyVerse, please tell us at <a href="mailto:security@familyverse.co">security@familyverse.co</a>. Include what you found, how to reproduce it and what it could affect. We'll confirm we've received it, keep you updated and let you know when it's fixed.</p>
     <p>While investigating, please:</p>
     <ul>
