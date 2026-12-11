@@ -106,6 +106,7 @@
       <li>show your feed: updates from people who share their trees with you, requests, birthday and anniversary reminders, remembrance days and badges;</li>
       <li>deliver your messages;</li>
       <li>enforce our <a href="/terms">Terms</a>, prevent abuse and protect our users;</li>
+      <li>check each new photo for known child sexual abuse material before anyone else can see it (see Microsoft in <a href="#providers">section 6</a>);</li>
       <li>answer your questions and meet our legal obligations.</li>
     </ul>
     <p>We don't use your information to choose or target ads, we don't build profiles of you for marketing, and we don't sell it. If we ever want to use your information for a purpose not described here, we'll ask for your permission first.</p>
@@ -152,6 +153,7 @@
       <tbody>
         <tr><td>Supabase</td><td>Hosts our database, private photo storage and server functions, and handles sign-in. This is where your account and family tree are stored.</td></tr>
         <tr><td>Resend</td><td>Sends our emails (invitations and account notices). It receives the recipient's email address and the email's content.</td></tr>
+        <tr><td>Microsoft</td><td>Checks each new photo for known child sexual abuse material, using its PhotoDNA service. Microsoft receives only the photo's digital fingerprint (a PhotoDNA hash, which can't be turned back into the image), never the photo itself or anything else about you or your family.</td></tr>
         <tr><td>Apple and Google</td><td>Distribute the app through the App Store and Google Play. Their own privacy policies cover what they collect when you download apps.</td></tr>
         <tr><td>GitHub</td><td>Hosts this website.</td></tr>
       </tbody>
@@ -194,6 +196,7 @@
       <li>Information is encrypted in transit between the app and our servers, and stored encrypted by our hosting provider.</li>
       <li>Our database enforces access rules on every request, so people can only see what you've allowed.</li>
       <li>Photos and voice recordings are stored privately. Their web addresses don't work for anyone who isn't signed in and allowed to see them, and links to recordings expire after an hour.</li>
+      <li>A new photo is shown only to the person who added it until it has been checked for known child sexual abuse material, which usually takes a few seconds.</li>
       <li>Screenshots and screen recording are blocked on phones while someone is viewing another person's tree.</li>
       <li>Messages are protected by these same rules, but they are not end-to-end encrypted.</li>
     </ul>
@@ -208,7 +211,7 @@
       <li><strong>Technical logs:</strong> kept by our providers for a limited period.</li>
       <li><strong>Error reports:</strong> deleted after 30 days.</li>
       <li><strong>Bug reports and suggestions:</strong> deleted after 90 days, or when you delete your account.</li>
-      <li><strong>Reports:</strong> kept as a record of what was reported and what we did. Copies of reported photos are deleted when we decide no action is needed. Material reported to NCMEC, and the details of the account involved, are kept for at least a year as the law requires, even if the account is deleted.</li>
+      <li><strong>Reports:</strong> kept as a record of what was reported, or what our automatic photo checks found, and what we did. Copies of reported photos are deleted when we decide no action is needed. Material reported to NCMEC, and the details of the account involved, are kept for at least a year as the law requires, even if the account is deleted.</li>
     </ul>
     <p><strong>Deleting your account</strong> (Settings → Delete my account) permanently removes your profile, family tree, milestones, photos, voice recordings, tributes, messages, posts, comments, reactions, conversations, friendships, feed and invitations, and your sign-in. People you shared your tree with lose access straight away. If family members work on your tree with you, it isn't deleted: the co-owner who joined first becomes its owner, and it stays with them and the other members. Without a co-owner, the tree is deleted. Copies may remain in our providers' encrypted backups for a short time until they're overwritten. We may keep limited information longer where the law requires it.</p>
 
